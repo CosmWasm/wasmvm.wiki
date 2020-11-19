@@ -1,4 +1,4 @@
-1. Update `cosmwasm-std`/`cosmwasm-vm` in `Cargo.toml`
+1. Set version of `cosmwasm-std`/`cosmwasm-vm` in `Cargo.toml`
 1. Update `version` field in `Cargo.toml`
 1. Run `cargo test` to update `Cargo.lock`
 1. Commit and merge to master
