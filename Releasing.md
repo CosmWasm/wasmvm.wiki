@@ -9,7 +9,7 @@
 ## Create a release
 
 1. Merge all your work in main
-1. Wait for the re-build of the libraries by the CI. This adds a _[skip ci] Built release libraries_ commit.
+1. Wait for the re-build of the shared libraries by the CI job [deploy_to_git](https://github.com/CosmWasm/wasmvm/blob/main/.circleci/config.yml#L112-L144). This adds a _[skip ci] Built release libraries_ commit.
 1. Pull latest main branch
 1. `git tag v<version>`, review everything and `git push --tags`
 
