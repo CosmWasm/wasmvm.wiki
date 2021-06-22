@@ -1,9 +1,9 @@
 ## Update CosmWasm
 
-1. Set version of `cosmwasm-std`/`cosmwasm-vm` in `Cargo.toml`
-1. Run `cargo check` to update `Cargo.lock`
+1. Set version of `cosmwasm-std`/`cosmwasm-vm` in `libwasmvm/Cargo.toml`
+1. Run `(cd libwasmvm && cargo check)` to update `libwasmvm/Cargo.lock`
 1. Update testing contracts: `(cd api/testdata && ./download_releases.sh v0.13.0)`
-1. Run Rust tests: `cargo test`
+1. Run Rust tests: `(cd libwasmvm && cargo test)`
 1. Run Go tests: `make build-rust && make test`
 
 ## Create a release
