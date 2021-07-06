@@ -1,3 +1,5 @@
+This page contains instructions for maintainer, not users.
+
 ## Update CosmWasm
 
 1. Set version of `cosmwasm-std`/`cosmwasm-vm` in `libwasmvm/Cargo.toml`
