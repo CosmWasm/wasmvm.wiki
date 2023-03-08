@@ -11,9 +11,16 @@ This page contains instructions for maintainer, not users.
 ## Create a release
 
 1. Merge all your work in main
-1. Update version in `libwasmvm/Cargo.toml`, run `(cd libwasmvm && cargo check)` and commit to main.
+1. `export NEW_WASMVM_VERSION="1.2.1"`
+1. Update version in `Cargo.toml`, update lockfile and commit to main:
+   ```
+   gsed -i -e "s/^version[[:space:]]*=[[:space:]]*.*$/version = \"$NEW_WASMVM_VERSION\"/" libwasmvm/Cargo.toml
+   (cd libwasmvm && cargo check)
+   git add libwasmvm/Cargo.* && git commit -m "Set libwasmvm version to $NEW_WASMVM_VERSION"
+   git push
+   ```
 1. Wait for the re-build of the shared libraries by the CI job [deploy_to_git](https://github.com/CosmWasm/wasmvm/blob/v0.14.0-beta1/.circleci/config.yml#L112-L144). This adds a _[skip ci] Built release libraries_ commit.
 1. Pull latest main branch
-1. `git tag v<version>`, review everything and `git push --tags`
+1. `git tag "v$NEW_WASMVM_VERSION"`, review everything and `git push --tags`
 
 Now the shared libraries are checked in at the new tag. A CI build is triggered by the tag, that creates [a release](https://github.com/CosmWasm/wasmvm/releases) including the static library build.
