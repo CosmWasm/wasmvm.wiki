@@ -12,6 +12,7 @@ This page contains instructions for maintainer, not users.
 
 1. Merge all your work in main
 1. `export NEW_WASMVM_VERSION="1.2.1"`
+1. If you do a major version bump: Go requires you to change the package suffix to `v2` / `v3` / ... and update all imports to that
 1. Update version in `Cargo.toml`, update lockfile and commit to main:
    ```
    gsed -i -e "s/^version[[:space:]]*=[[:space:]]*.*$/version = \"$NEW_WASMVM_VERSION\"/" libwasmvm/Cargo.toml
