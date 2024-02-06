@@ -6,7 +6,7 @@ This page contains instructions for maintainer, not users.
 1. Run `(cd libwasmvm && cargo check)` to update `libwasmvm/Cargo.lock`
 1. Update testing contracts: `(cd testdata && ./download_releases.sh v0.13.0)`
 1. Run Rust tests: `(cd libwasmvm && cargo test)`
-1. Run Go tests: `make build-rust && make test`
+1. Run Go tests: `make build-rust && make test` (This will create `libwasmvm.*` files. Don't commit those)
 
 ## Create a release
 
