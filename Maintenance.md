@@ -26,4 +26,4 @@ This page contains instructions for maintainer, not users.
    ```
 1. `git tag "v$NEW_WASMVM_VERSION"`, review everything and `git push --tags`
 
-Now the shared libraries are checked in at the new tag. A CI build is triggered by the tag, that creates [a release](https://github.com/CosmWasm/wasmvm/releases) including the static library build.
+Now the shared libraries are checked in at the new tag. A CI build is triggered by the tag, that creates [a release](https://github.com/CosmWasm/wasmvm/releases) including the static library build. Once the release is done, add some meaningful description to the release, as it is shown to people using dependabot. Especially consensus-breaking changes are of interest here.
