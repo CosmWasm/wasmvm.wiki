@@ -2,16 +2,17 @@ Starting with wasmvm [v1.0.0-beta9](https://github.com/CosmWasm/wasmvm/releases/
 
 ## How to use the .a files
 
+The following steps use `libwasmvm_muslc.x86_64.a` for succinctness, but it works the same way for `libwasmvm_muslc.aarch64.a`.
+
 1. Download them from GitHub releases to your build system
-2. Rename to `libwasmvm_muslc.a`. This step is important as the linker flag is always `-lwasmvm_muslc`, no matter which CPU type you build for. I.e. the linker would not find `libwasmvm_muslc.aarch64.a` or `libwasmvm_muslc.x86_64.a` directly.
-3. Move `libwasmvm_muslc.a` to a default library folder of your system (e.g. `/lib` for Alpine Linux).
-4. Add the build flags `-linkmode=external -extldflags '-Wl,-z,muldefs -static'` and `muslc` tag to yout `go build` command, e.g.
+2. Move `libwasmvm_muslc.x86_64.a` to a default library folder of your system (e.g. `/lib` for Alpine Linux). For versions before 2.0, you had to rename this to `libwasmvm_muslc.a` before, but this is not necessary anymore.
+3. Add the build flags `-linkmode=external -extldflags '-Wl,-z,muldefs -static'` and `muslc` tag to yout `go build` command, e.g.
    ```
    go build -ldflags "-linkmode=external -extldflags '-Wl,-z,muldefs -static'" -tags muslc \
      -o demo ./cmd/demo
    ```
    Before the upgrade to Rust 1.56.0+, the resulting binary was statically linked by default. Now we have to be explicit.
-5. Use `file` to check if the resulting binary was statically linked:
+4. Use `file` to check if the resulting binary was statically linked:
    ```
    $ file /code/build/wasmd
    ELF 64-bit LSB executable, ARM aarch64, version 1 (SYSV), statically linked, Go BuildID=QN0ROsCeqcPMyxlFbUzY/hzS-Y64fQc5lRiMuUIF_/sGKzbwyqPD97q7uMHE9w/Yu9a5qtHsFDSRYK0wXTs, not stripped
