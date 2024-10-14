@@ -28,7 +28,7 @@ This page contains instructions for maintainer, not users.
 
 Now the shared libraries are checked in at the new tag. A CI build is triggered by the tag, that creates [a release](https://github.com/CosmWasm/wasmvm/releases) including the static library build. Once the release is done, add some meaningful description to the release, as it is shown to people using dependabot. Especially consensus-breaking changes are of interest here.
 
-### Release builders
+## Release builders
 
 1. Bump version in `builders/Makefile`
    ```diff
