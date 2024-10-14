@@ -27,3 +27,38 @@ This page contains instructions for maintainer, not users.
 1. `git tag "v$NEW_WASMVM_VERSION"`, review everything and `git push --tags`
 
 Now the shared libraries are checked in at the new tag. A CI build is triggered by the tag, that creates [a release](https://github.com/CosmWasm/wasmvm/releases) including the static library build. Once the release is done, add some meaningful description to the release, as it is shown to people using dependabot. Especially consensus-breaking changes are of interest here.
+
+### Release builders
+
+1. Bump version in `builders/Makefile`
+   ```diff
+   -BUILDERS_PREFIX := cosmwasm/libwasmvm-builder:0100
+   +BUILDERS_PREFIX := cosmwasm/libwasmvm-builder:0101
+   ```
+   and `Makefile`
+   ```diff
+   -BUILDERS_PREFIX := cosmwasm/libwasmvm-builder:0100
+   +BUILDERS_PREFIX := cosmwasm/libwasmvm-builder:0101
+   ```
+2. Finalize README section:
+
+   ```diff
+   diff --git a/builders/README.md b/builders/README.md
+   index f262d5a..6dd0a57 100644
+   --- a/builders/README.md
+   +++ b/builders/README.md
+   @@ -23,6 +23,8 @@ See those DockerHub repos for all available versions of the builder images.
+    
+    **Unreleased**
+    
+   +**Version 0101:**
+   +
+    - Update Rust to 1.81.0.
+    - Update Dockerfile.cross from Debian Bullseye to Bookworm ([#533])
+    - Rename `.cargo/config` to `.cargo/config.toml` to silence warning
+   ```
+3. Update `docs/COMPILER_VERSIONS.md`
+4. Create PR branch and commit
+5. Build images: `(cd builders && make docker-images)`
+6. Check and publish
+7. Push PR branch to use the new images
