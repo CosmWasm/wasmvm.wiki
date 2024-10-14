@@ -41,7 +41,6 @@ Now the shared libraries are checked in at the new tag. A CI build is triggered 
    +BUILDERS_PREFIX := cosmwasm/libwasmvm-builder:0101
    ```
 2. Finalize README section:
-
    ```diff
    diff --git a/builders/README.md b/builders/README.md
    index f262d5a..6dd0a57 100644
